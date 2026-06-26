@@ -1,0 +1,1827 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ibrahim Ismat — Web & Digital Solutions</title>
+    <meta name="description" content="Ibrahim Ismat — Websites, Branding, POS, CRM & Digital Solutions">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%238b5cf6'/><text x='16' y='22' text-anchor='middle' font-family='Arial,sans-serif' font-size='14' font-weight='800' fill='white'>II</text></svg>">
+    <meta property="og:title" content="Ibrahim Ismat — Web & Digital Solutions">
+    <meta property="og:description" content="Websites, branding, POS systems, and digital solutions for growing businesses.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="images/ibrahim.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #060612;
+            --text: #ffffff;
+            --muted: #b0b0d0;
+            --glass: rgba(255, 255, 255, 0.06);
+            --glass-border: rgba(255, 255, 255, 0.12);
+            --glass-hover: rgba(255, 255, 255, 0.10);
+            --accent1: #8b5cf6;
+            --accent2: #22d3ee;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Ambient background orbs */
+        .bg-orb {
+            position: fixed;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+            filter: blur(80px);
+        }
+        .bg-orb-1 {
+            width: 700px;
+            height: 700px;
+            top: -200px;
+            left: -150px;
+            background: radial-gradient(circle, rgba(124, 58, 237, 0.12) 0%, transparent 65%);
+        }
+        .bg-orb-2 {
+            width: 600px;
+            height: 600px;
+            bottom: -150px;
+            right: -100px;
+            background: radial-gradient(circle, rgba(6, 182, 212, 0.08) 0%, transparent 65%);
+        }
+        .bg-orb-3 {
+            width: 400px;
+            height: 400px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: radial-gradient(circle, rgba(124, 58, 237, 0.05) 0%, transparent 65%);
+        }
+
+        /* ── NAV ── */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 200;
+            padding: 1.1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(6, 6, 18, 0.80);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .nav-social {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-social-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 1rem;
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            transition: background 0.2s, transform 0.2s, border-color 0.2s;
+            cursor: pointer;
+        }
+
+        .nav-social-btn:hover {
+            background: var(--glass-hover);
+            transform: translateY(-2px);
+            border-color: rgba(255,255,255,0.2);
+        }
+
+        .nav-logo {
+            font-weight: 700;
+            font-size: 1.05rem;
+            background: linear-gradient(135deg, #fff 0%, var(--accent2) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.01em;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover { color: var(--text); }
+
+        .nav-cta {
+            background: linear-gradient(135deg, var(--accent1), var(--accent2)) !important;
+            color: white !important;
+            padding: 0.45rem 1.2rem;
+            border-radius: 100px;
+        }
+
+        /* ── SHARED ── */
+        section { position: relative; z-index: 1; }
+
+        .container {
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .glass-card {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            transition: background 0.3s, transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+        }
+
+        .glass-card:hover {
+            background: var(--glass-hover);
+            transform: translateY(-4px);
+            border-color: rgba(124, 58, 237, 0.25);
+            box-shadow: 0 20px 60px rgba(124, 58, 237, 0.08);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 2.25rem;
+        }
+
+        .section-tag {
+            display: inline-block;
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.18em;
+            color: var(--accent2);
+            margin-bottom: 0.6rem;
+        }
+
+        .section-title {
+            font-size: clamp(1.8rem, 4vw, 2.75rem);
+            font-weight: 700;
+            letter-spacing: -0.025em;
+            line-height: 1.1;
+        }
+
+        .section-title span {
+            background: linear-gradient(135deg, var(--accent1) 0%, var(--accent2) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-desc {
+            color: var(--muted);
+            margin-top: 0.85rem;
+            font-size: 1rem;
+            max-width: 460px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.65;
+        }
+
+        /* ── HERO ── */
+        #hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 6rem 1.5rem 3.5rem;
+        }
+
+        .hero-content {
+            max-width: 1080px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 100px;
+            padding: 0.4rem 1rem;
+            font-size: 0.78rem;
+            font-weight: 500;
+            color: var(--muted);
+            margin-bottom: 1.25rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .hero-badge .dot {
+            width: 7px;
+            height: 7px;
+            background: #22c55e;
+            border-radius: 50%;
+            flex-shrink: 0;
+            animation: blink 2s ease-in-out infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; box-shadow: 0 0 6px #22c55e; }
+            50% { opacity: 0.35; box-shadow: none; }
+        }
+
+        .hero-name {
+            font-size: clamp(2.2rem, 8vw, 4.5rem);
+            font-weight: 800;
+            line-height: 1.1;
+            letter-spacing: -0.03em;
+            margin-bottom: 0.85rem;
+            white-space: nowrap;
+        }
+
+        .hero-name .gradient {
+            background: linear-gradient(135deg, var(--accent1) 0%, var(--accent2) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-tagline {
+            font-size: clamp(0.9rem, 2.2vw, 1.1rem);
+            color: var(--muted);
+            font-weight: 400;
+            max-width: 520px;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: linear-gradient(135deg, var(--accent1), var(--accent2));
+            color: white;
+            padding: 0.875rem 1.875rem;
+            border-radius: 100px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: opacity 0.2s, transform 0.2s;
+            box-shadow: 0 4px 24px rgba(124, 58, 237, 0.35);
+        }
+
+        .btn-primary:hover { opacity: 0.85; transform: translateY(-2px); }
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            color: var(--text);
+            padding: 0.875rem 1.875rem;
+            border-radius: 100px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            backdrop-filter: blur(10px);
+            transition: background 0.2s, transform 0.2s;
+        }
+
+        .btn-secondary:hover { background: var(--glass-hover); transform: translateY(-2px); }
+
+        .hero-stats {
+            display: flex;
+            gap: 2.25rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .stat-num {
+            font-size: 2.2rem;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            background: linear-gradient(135deg, #fff 0%, var(--accent2) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 0.78rem;
+            color: var(--muted);
+            margin-top: 0.35rem;
+            font-weight: 500;
+        }
+
+        /* ── ABOUT ── */
+        #about { padding: 4.5rem 1.5rem; }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .about-text h2 {
+            font-size: clamp(1.7rem, 3vw, 2.3rem);
+            font-weight: 700;
+            letter-spacing: -0.025em;
+            line-height: 1.15;
+            margin-bottom: 1.5rem;
+        }
+
+        .about-text h2 span {
+            background: linear-gradient(135deg, var(--accent1) 0%, var(--accent2) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .about-text p {
+            color: var(--muted);
+            line-height: 1.8;
+            margin-bottom: 1.1rem;
+            font-size: 0.95rem;
+        }
+
+        .about-highlights {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .highlight-card {
+            padding: 1.35rem 1.5rem;
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+        }
+
+        .highlight-icon {
+            font-size: 1.4rem;
+            flex-shrink: 0;
+            margin-top: 0.1rem;
+        }
+
+        .highlight-title {
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .highlight-desc {
+            font-size: 0.82rem;
+            color: var(--muted);
+            line-height: 1.55;
+        }
+
+        /* ── SERVICES ── */
+        #services { padding: 4.5rem 1.5rem; }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.25rem;
+        }
+
+        .service-card { padding: 2rem 1.75rem; }
+
+        .service-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, rgba(124, 58, 237, 0.18), rgba(6, 182, 212, 0.18));
+            border: 1px solid rgba(124, 58, 237, 0.25);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .service-title {
+            font-weight: 600;
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.01em;
+        }
+
+        .service-desc {
+            color: var(--muted);
+            font-size: 0.83rem;
+            line-height: 1.65;
+        }
+
+        /* ── PROCESS ── */
+        #process { padding: 4.5rem 1.5rem; }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.25rem;
+        }
+
+        .step-card { padding: 2rem 1.75rem; }
+
+        .step-num {
+            font-size: 3.2rem;
+            font-weight: 800;
+            letter-spacing: -0.04em;
+            line-height: 1;
+            background: linear-gradient(135deg, rgba(139,92,246,0.45) 0%, rgba(34,211,238,0.45) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.85rem;
+        }
+
+        .step-icon {
+            font-size: 1.5rem;
+            margin-bottom: 0.85rem;
+        }
+
+        .step-title {
+            font-weight: 600;
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.01em;
+        }
+
+        .step-desc {
+            color: var(--muted);
+            font-size: 0.83rem;
+            line-height: 1.65;
+        }
+
+        /* ── PORTFOLIO ── */
+        #portfolio { padding: 4.5rem 1.5rem; }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.25rem;
+        }
+
+        .portfolio-card {
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .portfolio-card:hover {
+            border-color: rgba(139, 92, 246, 0.35) !important;
+        }
+
+        .portfolio-thumb {
+            border-radius: 12px;
+            margin: 0.75rem 0.75rem 0;
+            overflow: hidden;
+            border: 1px solid var(--glass-border);
+        }
+
+        /* Browser chrome bar */
+        .browser-chrome {
+            height: 26px;
+            background: rgba(10, 10, 24, 0.98);
+            border-bottom: 1px solid rgba(255,255,255,0.07);
+            display: flex;
+            align-items: center;
+            padding: 0 10px;
+            gap: 5px;
+            flex-shrink: 0;
+        }
+
+        .browser-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+        .browser-dot.r { background: #ff5f57; }
+        .browser-dot.y { background: #febc2e; }
+        .browser-dot.g { background: #28c840; }
+
+        .browser-url-bar {
+            flex: 1;
+            height: 14px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.07);
+            border-radius: 3px;
+            margin-left: 6px;
+            font-size: 0.58rem;
+            display: flex;
+            align-items: center;
+            padding: 0 7px;
+            color: rgba(255,255,255,0.3);
+            font-family: 'Inter', sans-serif;
+            letter-spacing: 0;
+        }
+
+        /* Screenshot viewport */
+        .browser-viewport {
+            overflow: hidden;
+            position: relative;
+        }
+
+        .browser-viewport img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.4s ease;
+        }
+
+        .portfolio-card:hover .browser-viewport img {
+            transform: scale(1.03);
+        }
+
+        /* View overlay on viewport */
+        .browser-viewport::after {
+            content: 'View Project →';
+            position: absolute;
+            inset: 0;
+            background: rgba(6, 6, 18, 0.55);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.03em;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .portfolio-card:hover .browser-viewport::after { opacity: 1; }
+
+        /* In-progress thumb */
+        .thumb-inprogress {
+            height: 210px;
+            border-radius: 12px;
+            margin: 0.75rem 0.75rem 0;
+            background: linear-gradient(135deg, rgba(245,158,11,0.08), rgba(239,68,68,0.08));
+            border: 1px dashed rgba(245,158,11,0.3);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+        }
+
+        .thumb-inprogress .ip-badge {
+            font-size: 0.68rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: #f59e0b;
+            background: rgba(245,158,11,0.12);
+            border: 1px solid rgba(245,158,11,0.25);
+            padding: 0.3rem 0.8rem;
+            border-radius: 100px;
+        }
+
+        .thumb-inprogress .ip-icon { font-size: 2.5rem; }
+        .thumb-inprogress .ip-label { font-size: 0.78rem; color: var(--muted); }
+
+        /* Logo grid thumb */
+        .thumb-logos {
+            height: 210px;
+            border-radius: 12px;
+            margin: 0.75rem 0.75rem 0;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.5rem;
+            padding: 0.5rem;
+            background: rgba(255,255,255,0.02);
+        }
+
+        .logo-cell {
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+        }
+
+        .portfolio-content { padding: 1.25rem 1.5rem 1.5rem; }
+
+        .portfolio-tags {
+            display: flex;
+            gap: 0.4rem;
+            flex-wrap: wrap;
+            margin-bottom: 0.65rem;
+        }
+
+        .tag {
+            font-size: 0.68rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--accent2);
+            background: rgba(34, 211, 238, 0.08);
+            border: 1px solid rgba(34, 211, 238, 0.2);
+            padding: 0.2rem 0.6rem;
+            border-radius: 100px;
+        }
+
+        .portfolio-title {
+            font-weight: 600;
+            font-size: 1rem;
+            margin-bottom: 0.35rem;
+            letter-spacing: -0.01em;
+        }
+
+        .portfolio-desc {
+            color: var(--muted);
+            font-size: 0.82rem;
+            line-height: 1.55;
+        }
+
+        /* ── MODAL ── */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 500;
+            background: rgba(4, 4, 14, 0.92);
+            backdrop-filter: blur(16px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-overlay.open {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .modal-box {
+            background: #0e0e20;
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 24px;
+            max-width: 900px;
+            width: 100%;
+            max-height: 92vh;
+            overflow-y: auto;
+            transform: translateY(20px) scale(0.98);
+            transition: transform 0.3s ease;
+            position: relative;
+        }
+
+        .modal-overlay.open .modal-box {
+            transform: translateY(0) scale(1);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1.25rem;
+            right: 1.25rem;
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.1);
+            color: var(--muted);
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background 0.2s;
+            z-index: 10;
+        }
+
+        .modal-close:hover { background: rgba(255,255,255,0.12); color: #fff; }
+
+        /* Image gallery inside modal */
+        .modal-gallery {
+            position: relative;
+            border-radius: 16px 16px 0 0;
+            overflow: hidden;
+            background: #080816;
+            min-height: 100px;
+        }
+
+        .modal-gallery img {
+            width: 100%;
+            height: auto;
+            display: block;
+            cursor: zoom-in;
+        }
+
+        /* ── LIGHTBOX ── */
+        .lightbox-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 900;
+            background: rgba(0, 0, 0, 0.97);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.22s ease;
+            cursor: zoom-out;
+        }
+
+        .lightbox-overlay.open {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .lightbox-overlay img {
+            max-width: 100%;
+            max-height: 92vh;
+            object-fit: contain;
+            border-radius: 6px;
+            pointer-events: none;
+            transform: scale(0.94);
+            transition: transform 0.22s ease;
+        }
+
+        .lightbox-overlay.open img {
+            transform: scale(1);
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.18);
+            color: #fff;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            pointer-events: all;
+            transition: background 0.2s;
+            z-index: 10;
+        }
+
+        .lightbox-close:hover { background: rgba(255,255,255,0.2); }
+
+        .gallery-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: rgba(0,0,0,0.6);
+            border: 1px solid rgba(255,255,255,0.15);
+            color: #fff;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background 0.2s;
+            z-index: 10;
+        }
+
+        .gallery-nav:hover { background: rgba(139,92,246,0.6); }
+        .gallery-nav.prev { left: 1rem; }
+        .gallery-nav.next { right: 1rem; }
+
+        .gallery-dots {
+            position: absolute;
+            bottom: 0.75rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 0.4rem;
+        }
+
+        .gallery-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.3);
+            cursor: pointer;
+            transition: background 0.2s, transform 0.2s;
+        }
+
+        .gallery-dot.active {
+            background: #fff;
+            transform: scale(1.3);
+        }
+
+        .modal-body { padding: 2rem; }
+
+        .modal-tags {
+            display: flex;
+            gap: 0.4rem;
+            flex-wrap: wrap;
+            margin-bottom: 0.85rem;
+        }
+
+        .modal-title {
+            font-size: 1.6rem;
+            font-weight: 700;
+            letter-spacing: -0.025em;
+            margin-bottom: 0.75rem;
+        }
+
+        .modal-desc {
+            color: var(--muted);
+            font-size: 0.9rem;
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.6rem;
+        }
+
+        .modal-feature {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.6rem;
+            font-size: 0.82rem;
+            color: var(--muted);
+            line-height: 1.4;
+        }
+
+        .modal-feature::before {
+            content: '✓';
+            color: var(--accent2);
+            font-weight: 700;
+            flex-shrink: 0;
+            margin-top: 0.05rem;
+        }
+
+        /* ── CONTACT ── */
+        #contact { padding: 4.5rem 1.5rem; }
+
+        .contact-wrapper {
+            max-width: 640px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .contact-links {
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+            margin-top: 2.5rem;
+            text-align: left;
+        }
+
+        .contact-link {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.25rem 1.5rem;
+            text-decoration: none;
+            color: var(--text);
+        }
+
+        .contact-icon {
+            width: 46px;
+            height: 46px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .icon-email    { background: rgba(124,58,237,0.12); border: 1px solid rgba(124,58,237,0.25); }
+        .icon-whatsapp { background: rgba(34,197,94,0.12);  border: 1px solid rgba(34,197,94,0.25); }
+        .icon-instagram{ background: rgba(236,72,153,0.12); border: 1px solid rgba(236,72,153,0.25); }
+
+        .contact-info { flex: 1; }
+
+        .contact-label {
+            font-size: 0.7rem;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            font-weight: 600;
+        }
+
+        .contact-value {
+            font-size: 0.95rem;
+            font-weight: 500;
+            margin-top: 0.15rem;
+        }
+
+        .contact-arrow {
+            color: var(--muted);
+            font-size: 1rem;
+            transition: transform 0.2s, color 0.2s;
+        }
+
+        .contact-link:hover .contact-arrow {
+            transform: translateX(5px);
+            color: var(--accent2);
+        }
+
+        /* ── FOOTER ── */
+        footer {
+            padding: 2rem 1.5rem;
+            text-align: center;
+            color: var(--muted);
+            font-size: 0.78rem;
+            border-top: 1px solid var(--glass-border);
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ── SCROLL ANIMATIONS ── */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.65s ease, transform 0.65s ease;
+        }
+
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .fade-up:nth-child(2) { transition-delay: 0.08s; }
+        .fade-up:nth-child(3) { transition-delay: 0.16s; }
+        .fade-up:nth-child(4) { transition-delay: 0.24s; }
+        .fade-up:nth-child(5) { transition-delay: 0.32s; }
+        .fade-up:nth-child(6) { transition-delay: 0.40s; }
+
+        /* ── HERO SOCIALS ── */
+        .hero-socials {
+            display: flex;
+            gap: 0.6rem;
+            margin-top: 1.4rem;
+        }
+
+        .hero-social-btn {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            transition: background 0.2s, transform 0.2s, border-color 0.2s;
+        }
+
+        .hero-social-btn:hover {
+            background: var(--glass-hover);
+            transform: translateY(-2px);
+            border-color: rgba(255,255,255,0.2);
+        }
+
+        /* ── HERO PHOTO ── */
+        .hero-split {
+            display: flex;
+            align-items: center;
+            gap: 4rem;
+        }
+        .hero-left { flex: 1; min-width: 0; }
+        .hero-right { flex-shrink: 0; }
+
+        .hero-photo-frame {
+            width: 240px;
+            height: 300px;
+            border-radius: 24px;
+            overflow: hidden;
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            position: relative;
+            box-shadow: 0 0 80px rgba(124,58,237,0.22), 0 0 200px rgba(6,182,212,0.07);
+        }
+
+        .hero-photo-frame img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+            z-index: 1;
+        }
+
+        .hero-photo-fallback {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4.5rem;
+            font-weight: 800;
+            letter-spacing: -0.05em;
+            color: rgba(255,255,255,0.08);
+            background: linear-gradient(135deg, rgba(124,58,237,0.15), rgba(6,182,212,0.1));
+            user-select: none;
+        }
+
+        /* ── MOBILE ── */
+        /* ── HAMBURGER ── */
+        .nav-hamburger {
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 5px;
+            width: 38px;
+            height: 38px;
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 10px;
+            cursor: pointer;
+            padding: 0;
+            flex-shrink: 0;
+        }
+        .nav-hamburger span {
+            display: block;
+            width: 18px;
+            height: 2px;
+            background: var(--text);
+            border-radius: 2px;
+            transition: transform 0.25s ease, opacity 0.25s ease;
+        }
+        .nav-hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+        .nav-hamburger.open span:nth-child(2) { opacity: 0; }
+        .nav-hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+        /* ── MOBILE MENU ── */
+        .mobile-menu {
+            position: fixed;
+            left: 0;
+            right: 0;
+            z-index: 198;
+            background: rgba(6, 6, 18, 0.97);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border-bottom: 1px solid var(--glass-border);
+            padding: 1.25rem 1.5rem 1.5rem;
+            display: none;
+            flex-direction: column;
+            opacity: 0;
+            transform: translateY(-8px);
+            transition: opacity 0.25s ease, transform 0.25s ease;
+            pointer-events: none;
+        }
+        .mobile-menu.open { opacity: 1; transform: translateY(0); pointer-events: all; }
+        .mobile-nav-link {
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 500;
+            padding: 0.8rem 0;
+            border-bottom: 1px solid var(--glass-border);
+            transition: color 0.2s;
+            display: block;
+        }
+        .mobile-nav-link:hover { color: var(--text); }
+        .mobile-nav-cta { color: var(--accent2) !important; font-weight: 600; border-bottom: none; }
+        .mobile-menu-socials {
+            display: flex;
+            gap: 0.6rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--glass-border);
+            margin-top: 0.25rem;
+        }
+
+        /* ── NON-CLICKABLE CARD ── */
+        .card-static { cursor: default !important; }
+        .card-static:hover {
+            transform: none !important;
+            border-color: var(--glass-border) !important;
+            box-shadow: none !important;
+            background: var(--glass) !important;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .nav-social { display: none; }
+            .nav-hamburger { display: flex; }
+            .about-grid { grid-template-columns: 1fr; }
+            .services-grid { grid-template-columns: 1fr 1fr; gap: 0.7rem; }
+            .steps-grid { grid-template-columns: 1fr; gap: 0.85rem; }
+            .portfolio-grid { grid-template-columns: 1fr; }
+            .hero-stats { gap: 1.5rem; }
+            .hero-split { flex-direction: column-reverse; gap: 1.5rem; }
+            .hero-right { width: 100%; display: flex; justify-content: center; }
+            .hero-photo-frame { width: 140px; height: 175px; }
+            #hero { padding: 5.5rem 1rem 3rem; min-height: 0; }
+            #about, #services, #portfolio, #contact { padding: 3rem 1rem; }
+            .hero-name { white-space: normal; font-size: clamp(2rem, 9vw, 3rem); }
+            .service-card { padding: 1.1rem 0.9rem; }
+            .service-icon { width: 38px; height: 38px; font-size: 1.1rem; margin-bottom: 0.65rem; border-radius: 10px; }
+            .service-title { font-size: 0.82rem; }
+            .service-desc { font-size: 0.74rem; line-height: 1.5; }
+            .section-title { font-size: 1.75rem; }
+            .contact-link { padding: 1rem 1.1rem; }
+            .contact-icon { width: 38px; height: 38px; font-size: 1rem; border-radius: 10px; }
+            .contact-value { font-size: 0.78rem; overflow-wrap: break-word; word-break: break-all; }
+            .contact-label { font-size: 0.65rem; }
+            .section-header { margin-bottom: 2.25rem; }
+        }
+
+        @media (max-width: 480px) {
+            .hero-name { font-size: 2.5rem; }
+            .hero-tagline { font-size: 0.88rem; }
+            .hero-stats { gap: 1.1rem; }
+            .stat-num { font-size: 1.75rem; }
+            .stat-label { font-size: 0.7rem; }
+            .services-grid { gap: 0.55rem; }
+            .service-card { padding: 0.85rem 0.7rem; }
+            .service-icon { width: 34px; height: 34px; font-size: 1rem; margin-bottom: 0.5rem; }
+            .service-title { font-size: 0.78rem; }
+            .service-desc { font-size: 0.7rem; }
+            .contact-value { font-size: 0.72rem; }
+            .modal-features { grid-template-columns: 1fr; }
+            .btn-primary, .btn-secondary { padding: 0.75rem 1.4rem; font-size: 0.88rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background orbs -->
+    <div class="bg-orb bg-orb-1"></div>
+    <div class="bg-orb bg-orb-2"></div>
+    <div class="bg-orb bg-orb-3"></div>
+
+    <!-- ── NAV ── -->
+    <nav>
+        <div class="nav-logo">Ibrahim Ismat</div>
+        <ul class="nav-links">
+            <li><a href="#services">Services</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#portfolio">Work</a></li>
+            <li><a href="#contact" class="nav-cta">Contact</a></li>
+        </ul>
+        <div class="nav-social">
+            <a href="mailto:ibrahimkurdy2009@gmail.com" class="nav-social-btn" title="Email">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="2,4 12,13 22,4"/></svg>
+            </a>
+            <a href="https://wa.me/9647502175920" target="_blank" rel="noopener" class="nav-social-btn" title="WhatsApp">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="#22c55e"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+            </a>
+            <a href="https://instagram.com/ibrahimdosky_" target="_blank" rel="noopener" class="nav-social-btn" title="Instagram">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><defs><linearGradient id="ig-nav" x1="0" y1="24" x2="24" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#f09433"/><stop offset="50%" stop-color="#dc2743"/><stop offset="100%" stop-color="#bc1888"/></linearGradient></defs><rect x="2" y="2" width="20" height="20" rx="5" stroke="url(#ig-nav)" stroke-width="1.8"/><circle cx="12" cy="12" r="4.5" stroke="url(#ig-nav)" stroke-width="1.8"/><circle cx="17.5" cy="6.5" r="1.2" fill="url(#ig-nav)"/></svg>
+            </a>
+        </div>
+        <button class="nav-hamburger" id="navHamburger" aria-label="Open menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </nav>
+
+    <div class="mobile-menu" id="mobileMenu" role="navigation">
+        <a href="#services" class="mobile-nav-link">Services</a>
+        <a href="#about" class="mobile-nav-link">About</a>
+        <a href="#portfolio" class="mobile-nav-link">Work</a>
+        <a href="#contact" class="mobile-nav-link mobile-nav-cta">Contact</a>
+        <div class="mobile-menu-socials">
+            <a href="mailto:ibrahimkurdy2009@gmail.com" class="nav-social-btn" title="Email">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="2,4 12,13 22,4"/></svg>
+            </a>
+            <a href="https://wa.me/9647502175920" target="_blank" rel="noopener" class="nav-social-btn" title="WhatsApp">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="#22c55e"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+            </a>
+            <a href="https://instagram.com/ibrahimdosky_" target="_blank" rel="noopener" class="nav-social-btn" title="Instagram">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><defs><linearGradient id="ig-mob" x1="0" y1="24" x2="24" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#f09433"/><stop offset="50%" stop-color="#dc2743"/><stop offset="100%" stop-color="#bc1888"/></linearGradient></defs><rect x="2" y="2" width="20" height="20" rx="5" stroke="url(#ig-mob)" stroke-width="1.8"/><circle cx="12" cy="12" r="4.5" stroke="url(#ig-mob)" stroke-width="1.8"/><circle cx="17.5" cy="6.5" r="1.2" fill="url(#ig-mob)"/></svg>
+            </a>
+        </div>
+    </div>
+
+    <!-- ── HERO ── -->
+    <section id="hero">
+        <div class="hero-content hero-split">
+            <div class="hero-left">
+                <div class="hero-badge">
+                    <span class="dot"></span>
+                    Available for new projects
+                </div>
+
+                <h1 class="hero-name">
+                    Ibrahim <span class="gradient">Ismat</span>
+                </h1>
+
+                <p class="hero-tagline">
+                    I help businesses grow online — through websites, branding, and digital systems that actually work.
+                </p>
+
+                <div class="hero-actions">
+                    <a href="https://wa.me/9647502175920" class="btn-primary" target="_blank" rel="noopener">
+                        💬 Let's Talk
+                    </a>
+                    <a href="#services" class="btn-secondary">
+                        See What I Do →
+                    </a>
+                </div>
+
+                <div class="hero-socials">
+                    <a href="mailto:ibrahimkurdy2009@gmail.com" class="hero-social-btn" title="Email">
+                        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="2,4 12,13 22,4"/></svg>
+                    </a>
+                    <a href="https://wa.me/9647502175920" target="_blank" rel="noopener" class="hero-social-btn" title="WhatsApp">
+                        <svg width="19" height="19" viewBox="0 0 24 24" fill="#22c55e"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+                    </a>
+                    <a href="https://instagram.com/ibrahimdosky_" target="_blank" rel="noopener" class="hero-social-btn" title="Instagram">
+                        <svg width="19" height="19" viewBox="0 0 24 24" fill="none"><defs><linearGradient id="ig-hero" x1="0" y1="24" x2="24" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#f09433"/><stop offset="50%" stop-color="#dc2743"/><stop offset="100%" stop-color="#bc1888"/></linearGradient></defs><rect x="2" y="2" width="20" height="20" rx="5" stroke="url(#ig-hero)" stroke-width="1.8"/><circle cx="12" cy="12" r="4.5" stroke="url(#ig-hero)" stroke-width="1.8"/><circle cx="17.5" cy="6.5" r="1.2" fill="url(#ig-hero)"/></svg>
+                    </a>
+                </div>
+
+                <div class="hero-stats">
+                    <div>
+                        <div class="stat-num">30+</div>
+                        <div class="stat-label">Projects Delivered</div>
+                    </div>
+                    <div>
+                        <div class="stat-num">3+</div>
+                        <div class="stat-label">Years Experience</div>
+                    </div>
+                    <div>
+                        <div class="stat-num">100%</div>
+                        <div class="stat-label">Client Satisfaction</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-right">
+                <div class="hero-photo-frame">
+                    <div class="hero-photo-fallback">II</div>
+                    <img src="images/ibrahim.jpg" alt="Ibrahim Ismat">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── SERVICES ── -->
+    <section id="services">
+        <div class="container">
+            <div class="section-header fade-up">
+                <div class="section-tag">What I Offer</div>
+                <h2 class="section-title">Services & <span>Capabilities</span></h2>
+                <p class="section-desc">Everything you need — one team, start to finish.</p>
+            </div>
+
+            <div class="services-grid">
+                <div class="glass-card service-card fade-up">
+                    <div class="service-icon">🌐</div>
+                    <div class="service-title">Website Development</div>
+                    <div class="service-desc">Fast, mobile-ready websites built for your brand and goals.</div>
+                </div>
+                <div class="glass-card service-card fade-up">
+                    <div class="service-icon">📱</div>
+                    <div class="service-title">App Development</div>
+                    <div class="service-desc">Web and mobile apps with clean interfaces and reliable performance.</div>
+                </div>
+                <div class="glass-card service-card fade-up">
+                    <div class="service-icon">🎨</div>
+                    <div class="service-title">UI/UX Design</div>
+                    <div class="service-desc">Designs that look great and feel effortless to use.</div>
+                </div>
+                <div class="glass-card service-card fade-up">
+                    <div class="service-icon">✏️</div>
+                    <div class="service-title">Logo & Branding</div>
+                    <div class="service-desc">Logos and brand identities that make you look professional.</div>
+                </div>
+                <div class="glass-card service-card fade-up">
+                    <div class="service-icon">🖥️</div>
+                    <div class="service-title">POS Systems</div>
+                    <div class="service-desc">Fast checkout, inventory tracking, and daily reports.</div>
+                </div>
+                <div class="glass-card service-card fade-up">
+                    <div class="service-icon">⚙️</div>
+                    <div class="service-title">CRM Solutions</div>
+                    <div class="service-desc">Manage clients, leads, and workflows — built around your business.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── PROCESS ── -->
+    <section id="process">
+        <div class="container">
+            <div class="section-header fade-up">
+                <div class="section-tag">The Process</div>
+                <h2 class="section-title">How It <span>Works</span></h2>
+                <p class="section-desc">From first message to finished product — here's what to expect.</p>
+            </div>
+
+            <div class="steps-grid">
+                <div class="glass-card step-card fade-up">
+                    <div class="step-num">01</div>
+                    <div class="step-icon">💬</div>
+                    <div class="step-title">Discovery Call</div>
+                    <div class="step-desc">We start with a quick chat — you tell me about your business and what you need. No jargon, no pressure.</div>
+                </div>
+                <div class="glass-card step-card fade-up">
+                    <div class="step-num">02</div>
+                    <div class="step-icon">🛠️</div>
+                    <div class="step-title">Design & Build</div>
+                    <div class="step-desc">I design and build your solution with regular check-ins, so you're in the loop and can shape the outcome.</div>
+                </div>
+                <div class="glass-card step-card fade-up">
+                    <div class="step-num">03</div>
+                    <div class="step-icon">🚀</div>
+                    <div class="step-title">Launch & Support</div>
+                    <div class="step-desc">We go live together. I stay available after delivery for fixes, updates, or anything your business needs next.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── ABOUT ── -->
+    <section id="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-text fade-up">
+                    <h2>Building Digital Solutions <span>That Drive Results</span></h2>
+                    <p>
+                        I'm Ibrahim — I work with my brother to deliver complete digital projects from start to finish.
+                    </p>
+                    <p>
+                        Strategy, design, branding, websites, apps, POS & CRM — one team, everything included.
+                    </p>
+                </div>
+
+                <div class="about-highlights">
+                    <div class="glass-card highlight-card fade-up">
+                        <span class="highlight-icon">🎯</span>
+                        <div>
+                            <div class="highlight-title">Client-First</div>
+                            <div class="highlight-desc">I learn your business before touching any design or code.</div>
+                        </div>
+                    </div>
+                    <div class="glass-card highlight-card fade-up">
+                        <span class="highlight-icon">⚡</span>
+                        <div>
+                            <div class="highlight-title">Fast & Reliable</div>
+                            <div class="highlight-desc">Delivered on time with clean, professional results.</div>
+                        </div>
+                    </div>
+                    <div class="glass-card highlight-card fade-up">
+                        <span class="highlight-icon">🔧</span>
+                        <div>
+                            <div class="highlight-title">Full-Service Team</div>
+                            <div class="highlight-desc">Logo to live site to backend — one team handles it all.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── PORTFOLIO ── -->
+    <section id="portfolio">
+        <div class="container">
+            <div class="section-header fade-up">
+                <div class="section-tag">Featured Work</div>
+                <h2 class="section-title">Projects & <span>Results</span></h2>
+                <p class="section-desc">Click any project to see the full story.</p>
+            </div>
+
+            <div class="portfolio-grid">
+
+                <!-- Barber CRM -->
+                <div class="glass-card portfolio-card fade-up" data-project="barber">
+                    <div class="portfolio-thumb">
+                        <div class="browser-chrome">
+                            <span class="browser-dot r"></span>
+                            <span class="browser-dot y"></span>
+                            <span class="browser-dot g"></span>
+                            <span class="browser-url-bar">sharpedge-barber.com</span>
+                        </div>
+                        <div class="browser-viewport">
+                            <img src="images/Barber website/hero.png" alt="Sharp Edge Barbershop" loading="lazy">
+                        </div>
+                    </div>
+                    <div class="portfolio-content">
+                        <div class="portfolio-tags">
+                            <span class="tag">Website</span>
+                            <span class="tag">CRM</span>
+                            <span class="tag">Dashboard</span>
+                        </div>
+                        <div class="portfolio-title">Sharp Edge — Barber Website & CRM</div>
+                        <div class="portfolio-desc">Full barbershop website with online booking, services, gallery — plus a private CRM dashboard for managing appointments.</div>
+                    </div>
+                </div>
+
+                <!-- Inspiration Pharmacy -->
+                <div class="glass-card portfolio-card fade-up" data-project="inspiration">
+                    <div class="portfolio-thumb">
+                        <div class="browser-chrome">
+                            <span class="browser-dot r"></span>
+                            <span class="browser-dot y"></span>
+                            <span class="browser-dot g"></span>
+                            <span class="browser-url-bar">hanasapharmacy.com</span>
+                        </div>
+                        <div class="browser-viewport">
+                            <img src="images/inspiration pharmacy/hero.png" alt="Hanasa Pharmacy Full Platform" loading="lazy">
+                        </div>
+                    </div>
+                    <div class="portfolio-content">
+                        <div class="portfolio-tags">
+                            <span class="tag">Next.js</span>
+                            <span class="tag">E-Commerce</span>
+                            <span class="tag">Full Stack</span>
+                        </div>
+                        <div class="portfolio-title">Hanasa Pharmacy — Full Platform</div>
+                        <div class="portfolio-desc">A complete Next.js pharmacy platform with product catalog, cart, WhatsApp ordering, services, and an admin dashboard — built for Duhok.</div>
+                    </div>
+                </div>
+
+                <!-- Logo & Branding -->
+                <div class="glass-card portfolio-card card-static fade-up">
+                    <div class="thumb-logos">
+                        <!-- ALTO Properties -->
+                        <div class="logo-cell">
+                            <svg width="92" height="62" viewBox="0 0 92 62" fill="none">
+                                <path d="M14 50 L28 16 L42 50" stroke="url(#la)" stroke-width="2" stroke-linejoin="round"/>
+                                <line x1="21" y1="36" x2="35" y2="36" stroke="url(#la)" stroke-width="2"/>
+                                <text x="50" y="30" font-family="Arial,sans-serif" font-size="13" font-weight="800" fill="white" letter-spacing="-0.5">ALTO</text>
+                                <text x="50" y="43" font-family="Arial,sans-serif" font-size="5.5" fill="rgba(255,255,255,0.38)" letter-spacing="2.5">PROPERTIES</text>
+                                <defs><linearGradient id="la" x1="14" y1="16" x2="42" y2="50" gradientUnits="userSpaceOnUse"><stop stop-color="#93c5fd"/><stop offset="1" stop-color="#2563eb"/></linearGradient></defs>
+                            </svg>
+                        </div>
+                        <!-- VERDE Restaurant -->
+                        <div class="logo-cell">
+                            <svg width="92" height="62" viewBox="0 0 92 62" fill="none">
+                                <path d="M28 50 C28 50 14 30 20 14 C26 14 38 24 28 50Z" fill="url(#lv)" opacity="0.85"/>
+                                <path d="M28 50 C28 50 42 30 36 14 C30 14 18 24 28 50Z" fill="url(#lv)" opacity="0.6"/>
+                                <line x1="28" y1="50" x2="28" y2="56" stroke="url(#lv)" stroke-width="1.5" stroke-linecap="round"/>
+                                <text x="48" y="30" font-family="Georgia,serif" font-size="12" font-weight="700" fill="white" letter-spacing="0.5">VERDE</text>
+                                <text x="48" y="43" font-family="Arial,sans-serif" font-size="5.5" fill="rgba(255,255,255,0.38)" letter-spacing="2.5">RESTAURANT</text>
+                                <defs><linearGradient id="lv" x1="14" y1="14" x2="42" y2="52" gradientUnits="userSpaceOnUse"><stop stop-color="#4ade80"/><stop offset="1" stop-color="#059669"/></linearGradient></defs>
+                            </svg>
+                        </div>
+                        <!-- NOVA Digital -->
+                        <div class="logo-cell">
+                            <svg width="92" height="62" viewBox="0 0 92 62" fill="none">
+                                <path d="M12 46 L12 16 L28 46 L28 16" stroke="url(#ln)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="miter"/>
+                                <text x="40" y="30" font-family="Arial,sans-serif" font-size="13" font-weight="800" fill="white" letter-spacing="-0.5">NOVA</text>
+                                <text x="40" y="43" font-family="Arial,sans-serif" font-size="5.5" fill="rgba(255,255,255,0.38)" letter-spacing="3">DIGITAL</text>
+                                <defs><linearGradient id="ln" x1="12" y1="16" x2="28" y2="46" gradientUnits="userSpaceOnUse"><stop stop-color="#a78bfa"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs>
+                            </svg>
+                        </div>
+                        <!-- KORA Fitness -->
+                        <div class="logo-cell">
+                            <svg width="92" height="62" viewBox="0 0 92 62" fill="none">
+                                <circle cx="24" cy="31" r="16" stroke="url(#lk)" stroke-width="1.5"/>
+                                <line x1="18" y1="22" x2="18" y2="40" stroke="url(#lk)" stroke-width="2" stroke-linecap="round"/>
+                                <path d="M18 31 L28 22" stroke="url(#lk)" stroke-width="2" stroke-linecap="round"/>
+                                <path d="M18 31 L28 40" stroke="url(#lk)" stroke-width="2" stroke-linecap="round"/>
+                                <text x="46" y="30" font-family="Arial,sans-serif" font-size="13" font-weight="800" fill="white" letter-spacing="-0.5">KORA</text>
+                                <text x="46" y="43" font-family="Arial,sans-serif" font-size="5.5" fill="rgba(255,255,255,0.38)" letter-spacing="3">FITNESS</text>
+                                <defs><linearGradient id="lk" x1="8" y1="15" x2="40" y2="47" gradientUnits="userSpaceOnUse"><stop stop-color="#fb923c"/><stop offset="1" stop-color="#ef4444"/></linearGradient></defs>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="portfolio-content">
+                        <div class="portfolio-tags">
+                            <span class="tag">Branding</span>
+                            <span class="tag">Logo</span>
+                        </div>
+                        <div class="portfolio-title">Logo & Brand Identity</div>
+                        <div class="portfolio-desc">We design logos and brand identities — from simple wordmarks to full visual systems. Every business deserves a look that sticks.</div>
+                    </div>
+                </div>
+
+                <!-- POS — In Progress -->
+                <div class="glass-card portfolio-card card-static fade-up">
+                    <div class="thumb-inprogress">
+                        <div class="ip-icon">🖥️</div>
+                        <div class="ip-badge">In Progress</div>
+                        <div class="ip-label">Currently building</div>
+                    </div>
+                    <div class="portfolio-content">
+                        <div class="portfolio-tags">
+                            <span class="tag">POS</span>
+                            <span class="tag">System</span>
+                        </div>
+                        <div class="portfolio-title">Restaurant POS System</div>
+                        <div class="portfolio-desc">We're currently building a full POS system for a restaurant — table management, order tracking, kitchen display, and daily reports. Coming soon.</div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ── MODAL ── -->
+    <div class="modal-overlay" id="modal" role="dialog" aria-modal="true">
+        <div class="modal-box" id="modalBox">
+            <button class="modal-close" id="modalClose" aria-label="Close">✕</button>
+            <div class="modal-gallery" id="modalGallery">
+                <img id="modalImg" src="" alt="">
+                <button class="gallery-nav prev" id="galleryPrev">‹</button>
+                <button class="gallery-nav next" id="galleryNext">›</button>
+                <div class="gallery-dots" id="galleryDots"></div>
+            </div>
+            <div class="modal-body">
+                <div class="modal-tags" id="modalTags"></div>
+                <div class="modal-title" id="modalTitle"></div>
+                <div class="modal-desc" id="modalDesc"></div>
+                <div class="modal-features" id="modalFeatures"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ── CONTACT ── -->
+    <section id="contact">
+        <div class="container">
+            <div class="contact-wrapper">
+                <div class="section-header fade-up">
+                    <div class="section-tag">Get In Touch</div>
+                    <h2 class="section-title">Let's Work <span>Together</span></h2>
+                    <p class="section-desc">Have a project in mind? Reach out on any platform and I'll get back to you fast.</p>
+                </div>
+
+                <div class="contact-links">
+                    <a href="mailto:ibrahimkurdy2009@gmail.com" class="glass-card contact-link fade-up">
+                        <div class="contact-icon icon-email">📧</div>
+                        <div class="contact-info">
+                            <div class="contact-label">Email</div>
+                            <div class="contact-value">ibrahimkurdy2009@gmail.com</div>
+                        </div>
+                        <span class="contact-arrow">→</span>
+                    </a>
+
+                    <a href="https://wa.me/9647502175920" target="_blank" rel="noopener" class="glass-card contact-link fade-up">
+                        <div class="contact-icon icon-whatsapp">💬</div>
+                        <div class="contact-info">
+                            <div class="contact-label">WhatsApp</div>
+                            <div class="contact-value">+964 750 217 5920</div>
+                        </div>
+                        <span class="contact-arrow">→</span>
+                    </a>
+
+                    <a href="https://instagram.com/ibrahimdosky_" target="_blank" rel="noopener" class="glass-card contact-link fade-up">
+                        <div class="contact-icon icon-instagram">📸</div>
+                        <div class="contact-info">
+                            <div class="contact-label">Instagram</div>
+                            <div class="contact-value">@ibrahimdosky_</div>
+                        </div>
+                        <span class="contact-arrow">→</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── FOOTER ── -->
+    <footer>
+        <p>© 2026 Ibrahim Ismat · Built with purpose</p>
+    </footer>
+
+    <script>
+        /* ── Scroll animations ── */
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('visible');
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+        /* ── Project data ── */
+        const projects = {
+            inspiration: {
+                title: 'Hanasa Pharmacy — Full Platform',
+                tags: ['Next.js', 'E-Commerce', 'Full Stack', 'UI/UX'],
+                desc: 'A complete Next.js pharmacy platform built for Hanasa Pharmacy in Duhok. Features a dark hero, product catalog, WhatsApp cart ordering, dedicated services page, about page, contact page, and an admin dashboard — fully responsive and production-ready.',
+                images: [
+                    'images/inspiration pharmacy/hero.png',
+                    'images/inspiration pharmacy/categories.png',
+                    'images/inspiration pharmacy/skincare.png',
+                    'images/inspiration pharmacy/services.png',
+                    'images/inspiration pharmacy/about.png',
+                    'images/inspiration pharmacy/shop.png',
+                ],
+                features: [
+                    'Next.js 14 App Router architecture',
+                    'Dark hero with animated floating badges',
+                    'Product catalog with cart & WhatsApp checkout',
+                    'Services & health consultations pages',
+                    'About page with staff & store info',
+                    'Contact page with WhatsApp & call CTAs',
+                    'Admin dashboard for product management',
+                    'Fully mobile-responsive design',
+                ],
+            },
+            barber: {
+                title: 'Sharp Edge — Barbershop Website & CRM',
+                tags: ['Website', 'CRM', 'Dashboard', 'Booking'],
+                desc: 'A complete digital solution for a barbershop — a public-facing website for clients to browse services and book online, plus a private dashboard for the barber to manage the entire business day-to-day.',
+                images: [
+                    'images/Barber website/hero.png',
+                    'images/Barber website/services.png',
+                    'images/Barber website/booking.png',
+                    'images/Barber website/testimonials.png',
+                    'images/Barber website/CRM.png',
+                ],
+                features: [
+                    'Online booking with date & time picker',
+                    'Services & pricing page',
+                    'Gallery of past work',
+                    'CRM dashboard with daily schedule',
+                    'Revenue tracking per day & week',
+                    'Add / edit / move bookings',
+                    'Client name, phone & service records',
+                    'To-do list & break scheduling',
+                ],
+            },
+        };
+
+        /* ── Modal state ── */
+        let currentProject = null;
+        let currentImg = 0;
+
+        const overlay  = document.getElementById('modal');
+        const modalImg = document.getElementById('modalImg');
+        const dotsEl   = document.getElementById('galleryDots');
+        const tagsEl   = document.getElementById('modalTags');
+        const titleEl  = document.getElementById('modalTitle');
+        const descEl   = document.getElementById('modalDesc');
+        const featEl   = document.getElementById('modalFeatures');
+
+        function openModal(key) {
+            const p = projects[key];
+            if (!p) return;
+            currentProject = p;
+            currentImg = 0;
+
+            /* populate */
+            tagsEl.innerHTML  = p.tags.map(t => `<span class="tag">${t}</span>`).join('');
+            titleEl.textContent = p.title;
+            descEl.textContent  = p.desc;
+            featEl.innerHTML  = p.features.map(f => `<div class="modal-feature">${f}</div>`).join('');
+
+            buildDots();
+            showImg(0);
+            overlay.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            overlay.classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        function buildDots() {
+            dotsEl.innerHTML = currentProject.images.map((_, i) =>
+                `<span class="gallery-dot${i === 0 ? ' active' : ''}" data-i="${i}"></span>`
+            ).join('');
+            dotsEl.querySelectorAll('.gallery-dot').forEach(d => {
+                d.addEventListener('click', () => showImg(+d.dataset.i));
+            });
+        }
+
+        function showImg(i) {
+            currentImg = i;
+            modalImg.src = currentProject.images[i];
+            dotsEl.querySelectorAll('.gallery-dot').forEach((d, idx) =>
+                d.classList.toggle('active', idx === i)
+            );
+        }
+
+        /* card clicks */
+        document.querySelectorAll('[data-project]').forEach(card => {
+            card.addEventListener('click', () => openModal(card.dataset.project));
+        });
+
+        /* close button */
+        document.getElementById('modalClose').addEventListener('click', closeModal);
+
+        /* click outside box */
+        overlay.addEventListener('click', e => { if (e.target === overlay) closeModal(); });
+
+        /* prev / next */
+        document.getElementById('galleryPrev').addEventListener('click', e => {
+            e.stopPropagation();
+            const n = currentProject.images.length;
+            showImg((currentImg - 1 + n) % n);
+        });
+        document.getElementById('galleryNext').addEventListener('click', e => {
+            e.stopPropagation();
+            showImg((currentImg + 1) % currentProject.images.length);
+        });
+
+        /* keyboard */
+        document.addEventListener('keydown', e => {
+            if (!overlay.classList.contains('open')) return;
+            if (e.key === 'Escape') closeModal();
+            if (e.key === 'ArrowLeft')  document.getElementById('galleryPrev').click();
+            if (e.key === 'ArrowRight') document.getElementById('galleryNext').click();
+        });
+
+        /* ── Mobile menu ── */
+        const hamburger  = document.getElementById('navHamburger');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const navEl      = document.querySelector('nav');
+
+        function openMobileMenu() {
+            mobileMenu.style.top = navEl.offsetHeight + 'px';
+            mobileMenu.style.display = 'flex';
+            requestAnimationFrame(() => mobileMenu.classList.add('open'));
+            hamburger.classList.add('open');
+            hamburger.setAttribute('aria-label', 'Close menu');
+        }
+
+        function closeMobileMenu() {
+            mobileMenu.classList.remove('open');
+            hamburger.classList.remove('open');
+            hamburger.setAttribute('aria-label', 'Open menu');
+            mobileMenu.addEventListener('transitionend', () => {
+                if (!mobileMenu.classList.contains('open')) mobileMenu.style.display = 'none';
+            }, { once: true });
+        }
+
+        hamburger.addEventListener('click', () => {
+            mobileMenu.classList.contains('open') ? closeMobileMenu() : openMobileMenu();
+        });
+
+        mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMobileMenu));
+
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMobileMenu(); });
+
+        /* ── Lightbox ── */
+        const lightboxOverlay = document.createElement('div');
+        lightboxOverlay.className = 'lightbox-overlay';
+        lightboxOverlay.innerHTML = '<button class="lightbox-close">✕</button><img id="lightboxImg" src="" alt="">';
+        document.body.appendChild(lightboxOverlay);
+
+        const lightboxImg = document.getElementById('lightboxImg');
+
+        function openLightbox(src) {
+            lightboxImg.src = src;
+            lightboxOverlay.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            lightboxOverlay.classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        // Tap image in modal gallery to open lightbox
+        document.getElementById('modalImg').addEventListener('click', function() {
+            if (this.src) openLightbox(this.src);
+        });
+
+        // Tap background or close button to dismiss
+        lightboxOverlay.addEventListener('click', closeLightbox);
+        lightboxOverlay.querySelector('.lightbox-close').addEventListener('click', function(e) {
+            e.stopPropagation();
+            closeLightbox();
+        });
+
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+    </script>
+</body>
+</html>
